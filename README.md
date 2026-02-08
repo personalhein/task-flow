@@ -1,59 +1,27 @@
-# TaskManager
+**TaskFlow  - Task Management Application**
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+---
 
-## Development server
+### ၁။ နည်းပညာအခြေခံ (Core Tech Stack)
+ဒီ Project ဟာ **Angular 21** ကို အခြေခံထားပါတယ်။
 
-To start a local development server, run:
+### ၂။ ပရိုဂျက် တည်ဆောက်ပုံ (Project Structure)
+*   **Environment:** API လိပ်စာတွေကို `environment.development.ts` မှာ သိမ်းထားပါတယ်။
 
-```bash
-ng serve
-```
+### ၃။ အဓိက လုပ်ဆောင်ချက်များ (Key Core Logic)
+ဒီ Application ရဲ့ "ဦးနှောက်" လို့ ပြောလို့ရတာက **`TaskService`** ပါ။ သူက အောက်ပါအချက်တွေကို တာဝန်ယူပါတယ်-
+*   **State Management:** Signals ကို သုံးပြီး Task list တွေ၊ Search ရလဒ်တွေနဲ့ UI အဖွင့်အပိတ် (Drawer/Search) တွေကို ထိန်းချုပ်ပါတယ်။
+*   **CRUD Operations:** Task တွေကို အသစ်ထည့်တာ၊ ဖတ်တာ၊ ပြင်တာနဲ့ ဖျက်တာတွေကို API နဲ့ ချိတ်ဆက်လုပ်ဆောင်ပါတယ်။
+*   **Undo-Delete:** Task တစ်ခုကို ဖျက်လိုက်ရင် ချက်ချင်းမပျက်သွားသေးဘဲ ပြန်ယူချင်ရင် ယူလို့ရအောင် (Undo) လုပ်လို့ရအောင် စီစဉ်ထားပါတယ်။
+*   **Offline Fallback:** တကယ်လို့ API က အလုပ်မလုပ်ရင်တောင် App က ရပ်မသွားဘဲ Mock Data (နမူနာဒေတာ) တွေနဲ့ ဆက်ပြီး အလုပ်လုပ်နိုင်အောင် လုပ်ထားပါတယ်။
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### ၄။ UI Components များ
+*   **Task Management:** Task တွေကို စာရင်းလိုက်ပြဖို့ (`TaskList`), တစ်ခုချင်းစီပြဖို့ (`TaskItem`) နဲ့ အသစ်ထည့်/ပြင်ဖို့ (`TaskForm`) ဆိုပြီး ခွဲထားပါတယ်။
+*   **Search System:** `SearchOverlayComponent` ကနေတစ်ဆင့် Keyboard shortcut တွေနဲ့ မြန်မြန်ဆန်ဆန် ရှာဖွေနိုင်အောင် လုပ်ထားပါတယ်။
+*   **Feedback System:** အသုံးပြုသူကို Message ပြဖို့ `ToastService` နဲ့ `ToastContainer` ကို သုံးထားပြီး၊ တစ်ခုခုဖျက်တော့မယ်ဆိုရင် သေချာလားလို့ မေးဖို့ `ConfirmModalComponent` ကို သုံးပါတယ်။
+*   **Directives:** `PriorityBadgeDirective` ကို သုံးပြီး Task ရဲ့ အရေးကြီးပုံ (Priority) အလိုက် အရောင်တွေ၊ ပုံစံတွေ ခွဲပြပေးပါတယ်။
 
-## Code scaffolding
+### ၅။ စမ်းသပ်စစ်ဆေးခြင်း (Testing)
+Unit testing အတွက် **Vitest** ကို အသုံးပြုထားပါတယ်။ Test file တွေကို Component တွေနဲ့အတူတူ ကပ်လျက် (`.spec.ts`) ထားရှိတဲ့အတွက် ရှာရလွယ်ကူပါတယ်။ `ng test` နဲ့ စစ်ဆေးနိုင်ပါတယ်။
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---

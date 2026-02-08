@@ -1,0 +1,17 @@
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div *ngFor="let toast of toastService.toasts()"
+        class="toast show align-items-center text-white border-0 mb-2 shadow animate-slide-up"
+        [class.bg-success]="toast.type === 'success'" [class.bg-danger]="toast.type === 'danger'"
+        [class.bg-info]="toast.type === 'info'" role="alert">
+        <div class="d-flex align-items-center">
+            <div class="toast-body flex-grow-1">
+                {{ toast.message }}
+            </div>
+            <button *ngIf="toast.showUndo" class="btn btn-sm btn-light text-danger fw-bold me-2" (click)="undoAction()">
+                UNDO
+            </button>
+            <button type="button" class="btn-close btn-close-white me-2"
+                (click)="toastService.remove(toast.id)"></button>
+        </div>
+    </div>
+</div>

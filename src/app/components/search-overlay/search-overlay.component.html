@@ -1,0 +1,64 @@
+<div class="search-overlay" (click)="close()">
+    <div class="search-container" (click)="$event.stopPropagation()">
+        <!-- Search Input -->
+        <div class="search-input-wrapper">
+            <i class="bi bi-search search-icon"></i>
+            <input #searchInput type="text" class="search-input" [(ngModel)]="query"
+                (input)="onSearch($event.target.value)" placeholder="Search tasks, projects..." autocomplete="off" />
+            <span class="search-command-hint">Ctrl+K</span>
+        </div>
+
+        <!-- Search Results -->
+        <ul class="search-results" *ngIf="searchResults.length > 0">
+            <li *ngFor="let result of searchResults; let i = index" class="search-result-item"
+                [class.selected]="selectedIndex === i" (click)="onResultClick(result)" (mouseenter)="selectResult(i)">
+
+                <div class="result-icon">
+                    <span>✓</span>
+                </div>
+
+                <div class="result-content">
+                    <div class="result-title" [attr.title]="result.title">
+                        {{ result.title }}
+                    </div>
+                    <div class="result-description" *ngIf="result.description" [attr.title]="result.description">
+                        {{ result.description }}
+                    </div>
+                </div>
+
+                <span class="result-shortcut" *ngIf="selectedIndex === i">↵</span>
+            </li>
+        </ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="searchResults.length === 0 && query.length > 0">
+            <div class="empty-state-icon"> <i class="bi bi-search"></i> </div>
+            <p class="empty-state-text">No results found for "{{ query }}"</p>
+        </div>
+
+        <!-- Initial State -->
+        <div class="empty-state" *ngIf="searchResults.length === 0 && query.length === 0">
+            <div class="empty-state-icon"> <i class="bi bi-dropbox"></i>
+            </div>
+            <p class="empty-state-text">Start typing to search tasks</p>
+        </div>
+
+        <!-- Footer Hints -->
+        <div class="search-footer">
+            <div class="footer-hint">
+                <div class="hint-item">
+                    <span class="hint-key">↑↓</span>
+                    <span>Navigate</span>
+                </div>
+                <div class="hint-item">
+                    <span class="hint-key">↵</span>
+                    <span>Select</span>
+                </div>
+                <div class="hint-item">
+                    <span class="hint-key">Esc</span>
+                    <span>Close</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

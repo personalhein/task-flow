@@ -1,0 +1,12 @@
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2100;
+}
+
+.modal {
+    z-index: 2101;
+}
+
+.modal-content {
+    border-radius: 16px;
+}

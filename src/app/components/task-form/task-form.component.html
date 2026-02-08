@@ -1,0 +1,53 @@
+<div class="modal-backdrop fade show" (click)="close()"></div>
+<div class="modal d-block fade show" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ isEditMode ? 'Edit Task' : 'New Task' }}</h5>
+                <button type="button" class="btn-close" (click)="close()"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="taskForm" (ngSubmit)="save()">
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-control" formControlName="title"
+                            placeholder="What needs to be done?">
+                        <div *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched"
+                            class="text-danger small">Title is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" formControlName="description" rows="3"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Priority</label>
+                            <select class="form-select" formControlName="priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" formControlName="status">
+                                <option value="Todo">Todo</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-3">
+                        <button type="button" class="btn btn-light" (click)="close()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" [disabled]="taskForm.invalid">
+                            {{ isEditMode ? 'Update' : 'Create' }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
