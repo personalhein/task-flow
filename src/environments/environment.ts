@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl: 'https://apidemo.globalhr.com.mm/api/publicrequest'
+    apiUrl: 'https://apidemo.com/api/publicrequest'
 };

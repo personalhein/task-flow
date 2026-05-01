@@ -1,27 +1,246 @@
-**TaskFlow  - Task Management Application**
+# TaskFlow - Task Management Application
+
+[English](README.en.md) | [မြန်မာဘာသာ](README.md)
+
+TaskFlow သည် **Angular 21** ဖြင့်တည်ဆောက်ထားသော modern, responsive task management application တစ်ခုဖြစ်ပြီး sleek two-column master-detail UI, Angular Signals, real-time reactive state management, skeleton loading UI နှင့် `localStorage` ကိုအသုံးပြုသော offline persistence app တစ်ခုဖြစ်ပါတယ်။
 
 ---
 
-### ၁။ နည်းပညာအခြေခံ (Core Tech Stack)
-ဒီ Project ဟာ **Angular 21** ကို အခြေခံထားပါတယ်။
+## 📚 မာတိကာ
 
-### ၂။ ပရိုဂျက် တည်ဆောက်ပုံ (Project Structure)
-*   **Environment:** API လိပ်စာတွေကို `environment.development.ts` မှာ သိမ်းထားပါတယ်။
+* [Features](#features)
+* [Tech Stack](#tech-stack)
+* [Architecture](#architecture)
+* [Project Structure](#project-structure)
+* [Key Design Patterns](#key-design-patterns)
+* [Getting Started](#getting-started)
+* [Development](#development)
+* [Build](#build)
+* [Running Tests](#running-tests)
+* [Storage & Persistence](#storage--persistence)
+* [Keyboard Shortcuts](#keyboard-shortcuts)
+* [API Integration (Reserved)](#api-integration-reserved)
+* [Future Enhancements](#future-enhancements)
 
-### ၃။ အဓိက လုပ်ဆောင်ချက်များ (Key Core Logic)
-ဒီ Application ရဲ့ "ဦးနှောက်" လို့ ပြောလို့ရတာက **`TaskService`** ပါ။ သူက အောက်ပါအချက်တွေကို တာဝန်ယူပါတယ်-
-*   **State Management:** Signals ကို သုံးပြီး Task list တွေ၊ Search ရလဒ်တွေနဲ့ UI အဖွင့်အပိတ် (Drawer/Search) တွေကို ထိန်းချုပ်ပါတယ်။
-*   **CRUD Operations:** Task တွေကို အသစ်ထည့်တာ၊ ဖတ်တာ၊ ပြင်တာနဲ့ ဖျက်တာတွေကို API နဲ့ ချိတ်ဆက်လုပ်ဆောင်ပါတယ်။
-*   **Undo-Delete:** Task တစ်ခုကို ဖျက်လိုက်ရင် ချက်ချင်းမပျက်သွားသေးဘဲ ပြန်ယူချင်ရင် ယူလို့ရအောင် (Undo) လုပ်လို့ရအောင် စီစဉ်ထားပါတယ်။
-*   **Offline Fallback:** တကယ်လို့ API က အလုပ်မလုပ်ရင်တောင် App က ရပ်မသွားဘဲ Mock Data (နမူနာဒေတာ) တွေနဲ့ ဆက်ပြီး အလုပ်လုပ်နိုင်အောင် လုပ်ထားပါတယ်။
+---
 
-### ၄။ UI Components များ
-*   **Task Management:** Task တွေကို စာရင်းလိုက်ပြဖို့ (`TaskList`), တစ်ခုချင်းစီပြဖို့ (`TaskItem`) နဲ့ အသစ်ထည့်/ပြင်ဖို့ (`TaskForm`) ဆိုပြီး ခွဲထားပါတယ်။
-*   **Search System:** `SearchOverlayComponent` ကနေတစ်ဆင့် Keyboard shortcut တွေနဲ့ မြန်မြန်ဆန်ဆန် ရှာဖွေနိုင်အောင် လုပ်ထားပါတယ်။
-*   **Feedback System:** အသုံးပြုသူကို Message ပြဖို့ `ToastService` နဲ့ `ToastContainer` ကို သုံးထားပြီး၊ တစ်ခုခုဖျက်တော့မယ်ဆိုရင် သေချာလားလို့ မေးဖို့ `ConfirmModalComponent` ကို သုံးပါတယ်။
-*   **Directives:** `PriorityBadgeDirective` ကို သုံးပြီး Task ရဲ့ အရေးကြီးပုံ (Priority) အလိုက် အရောင်တွေ၊ ပုံစံတွေ ခွဲပြပေးပါတယ်။
+## 🚀 Features
 
-### ၅။ စမ်းသပ်စစ်ဆေးခြင်း (Testing)
-Unit testing အတွက် **Vitest** ကို အသုံးပြုထားပါတယ်။ Test file တွေကို Component တွေနဲ့အတူတူ ကပ်လျက် (`.spec.ts`) ထားရှိတဲ့အတွက် ရှာရလွယ်ကူပါတယ်။ `ng test` နဲ့ စစ်ဆေးနိုင်ပါတယ်။
+* **Two-Column Layout** — ဘယ်ဘက်မှာ Task List၊ ညာဘက်မှာ Detail View (Mobile မှာ toggle ပြောင်းနိုင်)
+* **Real-Time Reactive UI** — Angular Signals ဖြင့် instant update
+* **Skeleton Loading UI** — data load အချိန် shimmer loading animation
+* **Offline Support** — `localStorage` ဖြင့် API မလိုဘဲ CRUD အလုပ်လုပ်နိုင်
+* **Advanced Filtering** — Category, Priority, Status အလိုက် filter လုပ်နိုင်
+* **Search System** — `Ctrl+K` / `Cmd+K` ဖြင့် instant search
+* **Undo Delete** — delete ပြီး 5 seconds အတွင်း ပြန်ယူနိုင်
+* **Toast Notifications** — user action တိုင်းအတွက် feedback
+* **Create/Edit Tasks** — modal form ဖြင့် CRUD
+* **Priority Badges** — dynamic color badge
+* **Responsive Design** — mobile optimized UI
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer     | Technology      |
+| --------- | --------------- |
+| Framework | Angular 21      |
+| Language  | TypeScript      |
+| State     | Angular Signals |
+| UI        | Bootstrap 5     |
+| Icons     | Bootstrap Icons |
+| Testing   | Vitest          |
+
+---
+
+## 🏗️ Architecture
+
+### Component Structure
+
+```
+App
+├── Navbar
+├── TaskList
+│   ├── TaskItem
+│   └── Detail Panel
+├── TaskForm (Modal)
+├── SearchOverlay
+└── ToastContainer
+```
+
+---
+
+### State Management
+
+Application ရဲ့ state အားလုံးကို `TaskService` ထဲမှာ signal အဖြစ်ထားပြီး components တွေက direct read လုပ်ပါသည်။
+
+ဥပမာ —
+
+```ts
+tasksSignal = signal<Task[]>([]);
+```
+
+---
+
+### Data Flow
+
+```
+User Action
+   ↓
+Component Method
+   ↓
+TaskService
+   ↓
+Signal Update
+   ↓
+UI Auto Update
+```
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+ ├── app/
+ │   ├── components/
+ │   ├── services/
+ │   ├── models/
+ │   └── directives/
+```
+
+---
+
+## 🧠 Key Design Patterns
+
+### 1. Signal-Based State
+
+subscribe မလိုဘဲ reactive UI:
+
+```ts
+tasks = this.taskService.filteredTasks;
+```
+
+---
+
+### 2. Computed Filters
+
+filter များ auto update:
+
+```ts
+filteredTasks = computed(() => { ... });
+```
+
+---
+
+### 3. Form Auto Sync
+
+edit/create mode auto switch:
+
+```ts
+effect(() => { ... });
+```
+
+---
+
+### 4. Undo Delete Pattern
+
+* delete → UI remove
+* 5 seconds wait
+* undo ဖြစ်နိုင်
+
+---
+
+### 5. Skeleton Loading
+
+loading UI:
+
+```html
+<div class="skeleton-item"></div>
+```
+
+---
+
+## ⚙️ Getting Started
+
+### Requirements
+
+* Node.js >= 20
+* npm >= 10
+
+### Install
+
+```bash
+git clone <repo>
+cd task-flow
+npm install
+```
+
+---
+
+## 💻 Development
+
+```bash
+npm start
+```
+
+➡ http://localhost:4200
+
+---
+
+## 🏗️ Build
+
+```bash
+npm build
+```
+
+---
+
+## 🧪 Testing
+
+```bash
+npm test
+```
+
+---
+
+## 💾 Storage & Persistence
+
+* `localStorage` ကိုအသုံးပြု
+* Key → `taskflow_tasks`
+
+### Example Data
+
+```json
+{
+  "title": "Task Example",
+  "priority": "High"
+}
+```
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Key    | Action       |
+| ------ | ------------ |
+| Ctrl+K | Search Open  |
+| Esc    | Close Search |
+
+---
+
+## 🔌 API Integration
+
+နောက်ပိုင်း API ချိတ်နိုင်ရန် structure အဆင်သင့်ရှိပြီးသား။
+
+---
+
+## 🔮 Future Enhancements
+
+* Drag & Drop
+* Dark Mode
+* Export/Import
+* PWA Support
+* Multi-user System
 
 ---
